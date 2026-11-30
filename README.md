@@ -32,8 +32,18 @@ the camera: the figures below marked as estimates wait for the camera's logs. Se
 
 ## Install (about 2 minutes)
 
+You need two files first:
+
+- **`Latent.apk`**, the app. There's no download yet, so build it with the two commands in
+  [Build from source](#build-from-source). It lands in this project's folder.
+- **The installer**, `pmca-console-v0.18-osx`, from
+  [Sony-PMCA-RE v0.18](https://github.com/ma1co/Sony-PMCA-RE/releases/tag/v0.18). Put it in
+  `tools/pmca/` and make it runnable with `chmod +x tools/pmca/pmca-console-v0.18-osx`.
+
+Then:
+
 1. Charge the battery and set **Setup → USB Connection → Mass Storage**. Connect the camera.
-2. In Terminal, from this project's folder (the installer is kept in `tools/pmca`), run:
+2. In Terminal, from this project's folder, run:
 
    ```bash
    sudo tools/pmca/pmca-console-v0.18-osx install -f Latent.apk
