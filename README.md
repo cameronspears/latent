@@ -22,12 +22,10 @@ in the camera's own playback beside your other photos. Your original is kept too
 - **Camera:** a Sony A5100. It's the only camera Latent has been tested on. Other Sony cameras
   that take PlayMemories apps, Sony's add-on apps for its cameras (A6000, A5000 and others),
   might work, but nobody has tried.
-- **Computer:** a Windows PC or a Mac, just to install it. Windows needs no extra drivers. So
-  far Latent has only been installed from a Mac; the installer itself is used most on Windows.
-- **Status:** early, made by one person for their own camera. Version 0.47 runs on the A5100.
-  The download is the newest, 0.48: it passes every test on the Mac and hasn't run
-  on the camera yet.
-  [What the camera has yet to confirm](docs/GUIDE.md#known-limits-and-what-the-camera-hasnt-confirmed-yet).
+- **Computer:** a Mac or a Windows PC, just to install it. Installing from a Mac is tested.
+  Installing from Windows needs no extra drivers but hasn't been tried yet: if you're first,
+  [say how it went](https://github.com/cameronspears/latent/issues).
+- **Status:** early, made by one person for their own A5100, and in use on it.
 
 ## Is it safe?
 
@@ -70,6 +68,8 @@ commands.
    unplug before then.
 
 If it says it can't use the camera, close it, right-click it and choose **Run as administrator**.
+These Windows steps haven't been tried yet, so please
+[say how it went](https://github.com/cameronspears/latent/issues).
 
 </details>
 
