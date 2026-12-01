@@ -4,6 +4,10 @@ For developers: building, testing, where the code lives, and how the develop, th
 
 ## Build and test
 
+Most people should install the ready-made `Latent.apk` from the README. To build it yourself, on a
+Mac only (about an hour the first time, mostly a 2.5 GB download), get the code with
+`git clone https://github.com/cameronspears/latent.git`, install the requirements below, then:
+
 ```bash
 tools/setup-toolchain.sh
 ```
@@ -20,7 +24,13 @@ tools/setup-toolchain.sh
 - Rosetta on Apple Silicon (NDK r16b is Intel-only)
 - Python 3 for the build's checks (Apple's command-line tools have it: `xcode-select --install`)
 - `latent.keystore` signs the APK. `build.sh` makes one if it's missing; keep it, or later builds
-  won't install over earlier ones
+  won't install over earlier ones. Your key isn't the one the downloads are signed with, so remove
+  a downloaded Latent from the camera before installing your own build
+
+`setup-toolchain.sh` ends with `toolchain ready`, and `build.sh` with `BUILD OK`. To install your
+build, put `pmca-console-v0.18-osx` in `tools/pmca/` (it's gitignored) and run
+`sudo tools/pmca/pmca-console-v0.18-osx install -f Latent.apk` with the camera connected as Mass
+Storage.
 
 The build also runs these checks:
 

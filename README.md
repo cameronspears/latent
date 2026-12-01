@@ -2,7 +2,7 @@
 
 *Shoot the roll. Develop it later.*
 
-**You need:** a Sony A5100 and a Mac. Windows can't build it yet, and there's no ready-made download.
+**You need:** a Sony A5100, a USB cable, and a Mac or a Windows PC for 10 minutes to install it.
 
 Latent is an app that runs inside a Sony A5100 and turns it into a film camera. You load a film,
 shoot a roll, then develop it. Each photo comes out with that film's colour and grain, and lands
@@ -22,13 +22,10 @@ in the camera's own playback beside your other photos. Your original is kept too
 - **Camera:** a Sony A5100. It's the only camera Latent has been tested on. Other Sony cameras
   that take PlayMemories apps, Sony's add-on apps for its cameras (A6000, A5000 and others),
   might work, but nobody has tried.
-- **Computer:** a Mac, Apple Silicon or Intel. There's no ready-made Latent download yet, so you
-  build the app yourself, and that only works on a Mac.
-- **Patience:** about an hour the first time, mostly waiting for a 2.5 GB download. Installing
-  a new version after that takes 2 minutes.
+- **Computer:** any Mac, just to install it. Windows should work too, but hasn't been tried.
 - **Status:** early, made by one person for their own camera. Version 0.47 runs on the A5100.
-  The newest, 0.48, is what you'll build: it passes every test on the Mac and hasn't run on
-  the camera yet.
+  The download is the newest, 0.48: it passes every test on the Mac and hasn't run
+  on the camera yet.
   [What the camera has yet to confirm](docs/GUIDE.md#known-limits-and-what-the-camera-hasnt-confirmed-yet).
 
 ## Is it safe?
@@ -42,84 +39,50 @@ in the camera's own playback beside your other photos. Your original is kept too
 - **Your camera:** Latent installs like any PlayMemories app and removes the same way. It's
   installed with Sony-PMCA-RE, a free community tool, not Sony's store, so use it at your own risk.
 
-## Install
+## Install (about 10 minutes)
 
-You'll type a few commands into **Terminal**, the Mac app for typed commands. Copy each one, paste
-it into Terminal and press Return. Wait for each to finish before the next.
+**1. Download two files.** Both are free, and both land in your Downloads folder.
+- **Latent:** `Latent.apk` from [Latent's downloads](https://github.com/cameronspears/latent/releases),
+  under **Assets**.
+- **The installer:** from [Sony-PMCA-RE v0.18](https://github.com/ma1co/Sony-PMCA-RE/releases/tag/v0.18),
+  under **Assets**, the file named exactly `pmca-console-v0.18-osx` (Mac) or
+  `pmca-console-v0.18-win.exe` (Windows).
 
-**1. Get Latent onto your Mac.** On this project's GitHub page, press the green **Code** button,
-then **Download ZIP**. Double-click the ZIP in Downloads to unzip it. Open Terminal (press ⌘ Space,
-type "Terminal", press Return), type `cd ` with a space after it, drag the unzipped folder onto the
-Terminal window, and press Return. Terminal is now in the project's folder, where every command
-below runs. (Developers: `git clone https://github.com/cameronspears/latent.git` works too.)
+**2. Connect the camera.** Charge the battery. On the camera, set **MENU → Setup → USB Connection
+→ Mass Storage**. Connect it to your computer with its USB cable and turn it on.
 
-**2. Install what the build needs** (once).
-- Java 11 and Java 21, both free. On [adoptium.net](https://adoptium.net/temurin/releases/),
-  choose macOS, your Mac's chip (aarch64 for Apple Silicon, x64 for Intel) and the version, then
-  download the `.pkg` and open it. Do this once for 11 and once for 21. The setup needs 21, and
-  the build itself uses 11. To see which chip you have: Apple menu → About This Mac.
-- Apple's command-line tools (the build's checks use Python, which comes with them). If a box
-  says they're already installed, that's fine:
-
-  ```bash
-  xcode-select --install
-  ```
-
-- On an Apple Silicon Mac only, Rosetta:
-
-  ```bash
-  softwareupdate --install-rosetta --agree-to-license
-  ```
-
-**3. Build the app.** The first command downloads Android's build tools (about 2.5 GB, once) and
-ends with `toolchain ready`. The second builds Latent in a minute or two and ends with `BUILD OK`.
-`Latent.apk` is now in the project's folder.
+**3. Install Latent.** On a Mac, open **Terminal**, the Mac app for typed commands (press ⌘ Space,
+type "Terminal", press Return). Copy each command below, paste it into Terminal and press Return.
 
 ```bash
-tools/setup-toolchain.sh
+cd ~/Downloads && chmod +x pmca-console-v0.18-osx
 ```
 
 ```bash
-./build.sh
+sudo ./pmca-console-v0.18-osx install -f Latent.apk
 ```
 
-**4. Get the installer.** On the
-[Sony-PMCA-RE v0.18](https://github.com/ma1co/Sony-PMCA-RE/releases/tag/v0.18) page, under
-**Assets**, download the file named exactly `pmca-console-v0.18-osx`. Then move it into the
-project's folder and mark it as a program your Mac may run:
+`sudo` lets the installer reach the camera over USB, so it asks for your Mac's password. Nothing
+shows as you type it; that's normal. Wait for `Task completed successfully` and don't unplug
+before then. If macOS says the installer "can't be opened", open **System Settings → Privacy &
+Security**, choose **Open Anyway** for it, and run the second command again.
 
-```bash
-mkdir -p tools/pmca && mv ~/Downloads/pmca-console-v0.18-osx tools/pmca/
-```
+On Windows, open **Command Prompt** in your Downloads folder and run
+`pmca-console-v0.18-win.exe install -f Latent.apk`. Windows hasn't been tried yet.
 
-```bash
-chmod +x tools/pmca/pmca-console-v0.18-osx
-```
-
-**5. Connect the camera.** Charge the battery. On the camera, set **MENU → Setup → USB Connection
-→ Mass Storage**. Connect it to the Mac with its USB cable and turn it on.
-
-**6. Install Latent.** `sudo` lets the installer reach the camera over USB, so it asks for your
-Mac's password. Nothing shows as you type it; that's normal. Wait for `Task completed successfully` and don't unplug before then.
-
-```bash
-sudo tools/pmca/pmca-console-v0.18-osx install -f Latent.apk
-```
-
-If macOS says the installer "can't be opened", open **System Settings → Privacy & Security**,
-choose **Open Anyway** for it, and run the command again.
-
-**7. Open it.** Unplug the camera, turn it off and on, then
+**4. Open it.** Unplug the camera, turn it off and on, then
 **MENU → Application → Application List → Latent**.
+
+To update later, download the new `Latent.apk` and do steps 2 to 4 again.
 
 ### If something goes wrong
 
-- **A command ends without `toolchain ready` or `BUILD OK`:** check everything in step 2 is
-  installed, then run the same command again.
 - **The installer can't find the camera:** check **USB Connection** is **Mass Storage**, the camera
   is on, and the cable carries data (some charging cables don't). Then try again.
+- **"No such file":** check both files are in Downloads with exactly the names above. A browser
+  sometimes adds a number, like `Latent (1).apk`.
 - **Still stuck:** [open an issue](https://github.com/cameronspears/latent/issues) with the last 20
-  lines Terminal printed.
+  lines the installer printed.
 
 ## Your first roll
 
@@ -158,7 +121,7 @@ Your photos, and the `LATENT` folder with your originals, stay on the memory car
 
 - **[Using Latent](docs/GUIDE.md):** every screen and button, how the looks are made, adding your
   own looks, and what the camera has yet to confirm.
-- **[How Latent works](docs/HOW-IT-WORKS.md):** for developers. Building, the Mac tests (no camera
+- **[How Latent works](docs/HOW-IT-WORKS.md):** for developers. Building it yourself, the Mac tests (no camera
   needed), where the code lives, and how the develop and live view work.
 - **[Notes for the next session](docs/HANDOVER.md):** where the work stands, in detail.
 
