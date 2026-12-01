@@ -11,7 +11,7 @@ cd "$TC"
 
 fetch() {  # url file sha1
   [ -e "dl/$2" ] || curl -fSL -o "dl/$2" "$1"
-  echo "$3  dl/$2" | shasum -a 1 -c -
+  echo "$3  dl/$2" | shasum -a 1 -c - || { rm -f "dl/$2"; echo "download incomplete: run this again" >&2; exit 1; }
 }
 
 if [ ! -x android-ndk-r16b/ndk-build ]; then

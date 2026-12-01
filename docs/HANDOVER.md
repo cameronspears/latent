@@ -5,7 +5,8 @@ Written 2026-10-17 at **v0.45.0**, brought up to **v0.46.0** on 2026-10-18 (the 
 own session and merged here) and **v0.48.0** (neutral for every Latent shot, and Exit Latent). The camera has
 **v0.47.0** (installed 2026-10-18 about 18:50; one run, below). v0.48.0 is built and tested on the Mac, not yet
 installed; its first visit should be supervised (the next camera visit, below).
-`README.md` is the user guide and explains the develop pipeline. This file is the working context.
+`README.md` is the front door (what it is, install, a first roll); `docs/GUIDE.md` is the full user guide and
+`docs/HOW-IT-WORKS.md` explains the build and the develop pipeline. This file is the working context.
 
 ## The project in one paragraph
 
@@ -328,7 +329,7 @@ from scratch, and a new look, Painterly, after the photographer Alex Kittoe (ale
   picture on its own 16-bit surface. The menu is This roll (Develop now when it applies, Change film;
   shown only when the roll has one of them) and All rolls (Photos). A half-press still waiting for
   the 6 s settle is dropped when the menu or Photos opens. The APK is ~2.48 MB, down from 2.59.
-- **Photos.** One screen for every developed frame (see README). Opened from the menu, DOWN on the
+- **Photos.** One screen for every developed frame (see docs/GUIDE.md). Opened from the menu, DOWN on the
   camera back, the Playback button (if the camera passes it on), and after a roll of 12, 24 or 36
   develops. Never from the viewfinder or the darkroom. Nothing in it develops or ends a roll, and
   no develop starts over it: a waiting roll waits until it's left.
