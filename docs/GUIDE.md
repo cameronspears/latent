@@ -90,15 +90,15 @@ viewfinder, the print in the corner turns amber with "Missed focus" at once.)
 **Develop.**
 - A finished roll develops by itself as soon as you open Latent again.
 - The darkroom shows each frame, the time left and the battery.
-- The screen goes down to a red safelight at about 5% brightness. Turn the wheel or press an arrow
-  to brighten it for 5 seconds.
+- The screen is a red safelight. Latent asks for about 5% brightness, but the A5100 ignores an
+  app's brightness, so the screen stays as bright as the camera's own setting.
 - MENU pauses after the frame in hand. A roll of 12, 24 or 36 in the camera then carries on with
   the centre button on the camera back (or by itself the next time you open Latent). A roll
   developing by itself (an ∞ roll's new photos, a roll changed part-way, below) waits for the next
   time you open Latent: "Paused. It carries on the next time you open Latent."
 - A half-press pauses it after the frame in hand and goes to shoot.
-- If nobody touched the camera while it developed, the screen stays dim when the roll is done. The
-  first press only wakes it.
+- If nobody touched the camera while it developed, the first press after the roll is done only
+  wakes the screen, and does nothing else.
 - At 5% battery or less (and not on a charger) no new frame starts: "Battery low. This roll is safe;
   charge to carry on." Once it's charged, open Latent again and the roll carries on where it
   stopped: a roll of 12, 24 or 36 at once (or with the centre button on the camera back, if Latent
@@ -156,9 +156,10 @@ ends with Latent's version.
 
 <img src="images/menu.jpg" width="426" alt="The menu: This roll (Develop now, Change film), All rolls (Photos) and Latent (Exit Latent)">
 
-**A screen left alone** (the camera back, Choose film, the menu, the contact sheet) dims to about
-30% after 30 seconds untouched, as a phone dims before it locks. The first press only wakes it; a
-half-press wakes it and shoots. The viewfinder and a photo shown full screen never dim, and nor
+**A screen left alone** (the camera back, Choose film, the menu, the contact sheet) is meant to dim
+to about 30% after 30 seconds untouched, but the A5100 ignores an app's brightness, so it doesn't
+visibly change. The first press after those 30 seconds still only wakes it; a half-press wakes it
+and shoots. The viewfinder and a photo shown full screen never count as left alone, and nor
 does any screen while Latent holds the camera: once you've opened the viewfinder and gone back
 with MENU without shooting, the camera stays open behind every screen until Latent gives it back
 (when you leave, or to develop). The camera's own power-saving setting isn't touched for this.
@@ -301,8 +302,9 @@ crop of each for the grain.
   v0.11.
 - **Live view:** about 11 frames a second was measured in v0.44.1, and v0.45.0 made each frame
   lighter. The camera's own live view is faster, because its image chip isn't open to apps.
-- **Battery:** the darkroom's dim light, the dimmed idle screen and the slower still viewfinder
-  all save power. `TIMING.TXT` and `VIEWFIND.TXT` log the battery.
+- **Screen brightness:** the A5100 ignores an app's brightness, so the darkroom and a screen left
+  alone stay at the camera's own brightness and save no power. The slower still viewfinder does
+  save work. `TIMING.TXT` and `VIEWFIND.TXT` log the battery.
 - **Portrait photos:** the orientation fix is confirmed on the A5100 (v0.12).
 - **Power cut during a save:** if the battery dies in the second between Sony's save and Latent
   recording it, that frame may develop again next time, leaving one extra photo in the camera roll.

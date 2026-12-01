@@ -130,8 +130,9 @@ as it can:
   decodes it (about a second), so the develop starts at once. `setup=` in `TIMING.TXT` shows
   `(ready)` when it did.
 - **The backlight** is the largest share of the camera's power while a screen is up (the panel is a
-  backlit LCD, so Latent's black saves nothing by itself). The darkroom runs at about 5%, a screen
-  left alone rests at about 30%, and an unattended roll stays dim when it's done. The A5100 honours an app's brightness.
+  backlit LCD, so Latent's black saves nothing by itself). Latent asks for about 5% in the darkroom
+  and about 30% on a screen left alone, but the A5100 ignores an app's `screenBrightness`, so
+  neither dims and the backlight saves nothing.
 - **Power-saving timer raised** to the camera's longest setting once for each develop, so the camera
   can't sleep halfway through. A develop, and so the raise, only starts while Latent is on screen.
   Your own setting is put back afterwards, even after a crash, as you leave Latent, and before the

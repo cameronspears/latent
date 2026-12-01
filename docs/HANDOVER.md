@@ -4,7 +4,8 @@ Written 2026-10-17 at **v0.45.0**, brought up to **v0.46.0** on 2026-10-18 (the 
 **v0.46.1** (the neutral settings read back), **v0.47.0** (focus: Phase 1 of `docs/AUTOFOCUS.md`, built in its
 own session and merged here) and **v0.48.0** (neutral for every Latent shot, and Exit Latent). The camera has
 **v0.48.0**, installed from the Mac and in use. By 2026-12-01 the user confirmed on the camera: neutral (v0.48.0),
-the focus boxes and Flexible Spot (v0.47.0), and the screen brightness (the darkroom and idle dimming). v0.48.0
+the focus boxes and Flexible Spot (v0.47.0). The screen brightness does NOT work: the A5100 ignores
+`screenBrightness`, so the darkroom and a screen left alone don't dim (the first press still only wakes). v0.48.0
 is also the first public download (GitHub release v0.48.0); installing from Windows hasn't been tried.
 `README.md` is the front door (what it is, install, a first roll); `docs/GUIDE.md` is the full user guide and
 `docs/HOW-IT-WORKS.md` explains the build and the develop pipeline. This file is the working context.
@@ -638,7 +639,7 @@ Each thread has its own last error (a pthread key: Android 2.3 has no `__thread`
 ## The next camera visit: what to check, and the lines that answer it
 
 **Confirmed by the user (by 2026-12-01):** neutral and Exit Latent (v0.48.0), the focus boxes and Flexible Spot
-(v0.47.0), and `screenBrightness` (the darkroom is dimmer, a still screen drops). The checklists for those are
+(v0.47.0). **`screenBrightness` is not honoured** (the user, 2026-12-01): nothing dims. The checklists for those are
 kept below as the record of what to look for if they ever regress. Everything else here (the speed and cache
 figures, the power-save API, the Playback key, the final review's fixes) hasn't been reported back yet.
 
@@ -674,7 +675,7 @@ Then, before anything else:
   should return on its surface.
 - **No green or pink tearing in live view, and every picture stores.** None is expected: core 0 is
   untouched, the OSD stays 16-bit, and there's no new camera call.
-- **Is `screenBrightness` honoured?** Confirmed: yes. Is the darkroom visibly dimmer than the camera back, and does a
+- **Is `screenBrightness` honoured?** No (the user, 2026-12-01). Is the darkroom visibly dimmer than the camera back, and does a
   still screen drop after 30 s? If neither, Sony ignores it and the light saves nothing (it costs
   nothing either). A names-only listing of Sony's `DisplayManager` methods might then find its own
   backlight control (nothing invoked).
