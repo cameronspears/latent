@@ -3,8 +3,9 @@
 Written 2026-10-17 at **v0.45.0**, brought up to **v0.46.0** on 2026-10-18 (the looks rebuilt), then
 **v0.46.1** (the neutral settings read back), **v0.47.0** (focus: Phase 1 of `docs/AUTOFOCUS.md`, built in its
 own session and merged here) and **v0.48.0** (neutral for every Latent shot, and Exit Latent). The camera has
-**v0.47.0** (installed 2026-10-18 about 18:50; one run, below). v0.48.0 is built and tested on the Mac, not yet
-installed; its first visit should be supervised (the next camera visit, below).
+**v0.48.0**, installed from the Mac and in use. By 2026-12-01 the user confirmed on the camera: neutral (v0.48.0),
+the focus boxes and Flexible Spot (v0.47.0), and the screen brightness (the darkroom and idle dimming). v0.48.0
+is also the first public download (GitHub release v0.48.0); installing from Windows hasn't been tried.
 `README.md` is the front door (what it is, install, a first roll); `docs/GUIDE.md` is the full user guide and
 `docs/HOW-IT-WORKS.md` explains the build and the develop pipeline. This file is the working context.
 
@@ -107,7 +108,7 @@ line it misses.
 - `tools/make_luts.py`: the five looks (Natural, Portra, Cuban Neg, Painterly, Tri-X), each a model of
   film printed on paper; `tools/look-sheet.py` develops them all on the test photos through the core.
 
-## What works on the camera (v0.44.1; v0.46.0 and v0.47.0 since 2026-10-18)
+## What works on the camera (v0.44.1; v0.46.0 and v0.47.0 since 2026-10-18; v0.48.0 since)
 
 - Home screen:
   - Choose film full screen.
@@ -191,7 +192,7 @@ with Latent and a menu option that gives their settings back ("I don't really ca
 First run (2026-10-18 18:52-18:56, Roll 005, 4 shots): the steady shutter took DSC04899 and DSC04900 at 1/25
 "on a still frame" 175 and 108 ms after the press; every focus check said sharp. In the first visit the check
 ran inside the viewfinder about 5 s after each shot (Linux did see those photos), in the two short visits after
-it they went to TOCHECK.TXT and were checked after the restart. The boxes and Flexible Spot weren't tried.
+it they went to TOCHECK.TXT and were checked after the restart. The boxes and Flexible Spot weren't tried then; the user has since confirmed both.
 
 `docs/AUTOFOCUS.md` has the evidence and the plan; this is Phase 1, with no new camera call or setting.
 
@@ -200,7 +201,7 @@ it they went to TOCHECK.TXT and were checked after the restart. The boxes and Fl
   The bracket stands where the camera's own area is (`UiState.afBox`, from `focus-area-type`,
   `focus-area-flexible-spot-size`, `focus-point-x/y`, read once with the rest): Center as the middle
   3 x 3 cells, Flexible Spot at its point read as -1000..1000. The grid's place (`Focus.GRID`) and
-  the spot's mapping and sizes (`Focus.SPOT`) are inferred, to be confirmed on the camera.
+  the spot's mapping and sizes (`Focus.SPOT`) were inferred, and are confirmed on the camera.
 - **The steady shutter** (`Steady`): slower than 1/30 (the speed read at each lock, and again before
   a shot pressed through focus in a dim scene), `shoot()` waits for a frame pair that moved less
   than would blur the photo by `STEADY_PX` (or the least a 320 px frame can tell), at most `MAX_MS`
@@ -636,8 +637,12 @@ Each thread has its own last error (a pthread key: Android 2.3 has no `__thread`
 
 ## The next camera visit: what to check, and the lines that answer it
 
-Neutral (v0.48.0), first, with the user there (its first visit is the first time Latent sets the interface's
-picture keys):
+**Confirmed by the user (by 2026-12-01):** neutral and Exit Latent (v0.48.0), the focus boxes and Flexible Spot
+(v0.47.0), and `screenBrightness` (the darkroom is dimmer, a still screen drops). The checklists for those are
+kept below as the record of what to look for if they ever regress. Everything else here (the speed and cache
+figures, the power-save API, the Playback key, the final review's fixes) hasn't been reported back yet.
+
+Neutral (v0.48.0), confirmed (its first visit was the first time Latent set the interface's picture keys):
 
 - **Install, open Latent, half-press.** The camera back says "Getting ready…", then "Shooting in N s" (the A2/M2
   the user set is written back to 0 and adopted as theirs). DEVELOP.TXT: `neutral: changed since Latent set
@@ -669,12 +674,12 @@ Then, before anything else:
   should return on its surface.
 - **No green or pink tearing in live view, and every picture stores.** None is expected: core 0 is
   untouched, the OSD stays 16-bit, and there's no new camera call.
-- **Is `screenBrightness` honoured?** Is the darkroom visibly dimmer than the camera back, and does a
+- **Is `screenBrightness` honoured?** Confirmed: yes. Is the darkroom visibly dimmer than the camera back, and does a
   still screen drop after 30 s? If neither, Sony ignores it and the light saves nothing (it costs
   nothing either). A names-only listing of Sony's `DisplayManager` methods might then find its own
   backlight control (nothing invoked).
 
-Focus (v0.47.0), first:
+Focus (v0.47.0); the boxes and Flexible Spot are confirmed:
 
 - **The boxes.** Point the bracket at something small right of the middle (on Center) and half-press:
   the green box should sit on it. `VIEWFIND.TXT`'s `camera's focus: status 1, areas [...]` lines name
