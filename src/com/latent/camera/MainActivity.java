@@ -155,7 +155,6 @@ public class MainActivity extends Activity {
         // filled under the picture only to be covered (v0.38.2)
         getWindow().setBackgroundDrawable(null);
         screen = new Screen(this);   // loads the fonts
-        light = new Backlight(SystemClock.uptimeMillis());
         setupMs = SystemClock.uptimeMillis() - startAt;
         // live view (the camera's own picture) sits behind Latent's drawing, hidden until it's used
         liveSurface = new android.view.SurfaceView(this);
@@ -185,7 +184,6 @@ public class MainActivity extends Activity {
                 prepared = getIntent();
                 if (battery < 0) battery = prepared.getIntExtra(Relaunch.EXTRA_BATTERY, -1);   // until it's read again
                 mode = DARKROOM;
-                work(true);
             }
         }
     }
@@ -198,8 +196,6 @@ public class MainActivity extends Activity {
         waitingHeld = false;     // a waiting roll paused with MENU carries on now (developWaiting)
         waitingFailed.clear();   // and one whose frames wouldn't develop is tried once more
         Display.fullColour(!(vf != null && Viewfinder.SHOOT_16BIT));   // the camera's own 16-bit plane while it's Latent's
-        light.shown(SystemClock.uptimeMillis());   // back on screen: lit (the darkroom keeps its own light)
-        applyLight();
         if (card != null && developing == null) refresh(null);
     }
 
@@ -697,8 +693,6 @@ public class MainActivity extends Activity {
         shootPending = false;
         if (current != null && Roll.LOADED.equals(current.state)) {   // a roll in the camera: Latent's viewfinder
             openViewfinder();
-            light.shown(SystemClock.uptimeMillis());
-            applyLight();   // the viewfinder's light (the camera's own) now, before the camera opens: never while it's Latent's
             return;
         }
         // No roll loaded (or one part-way through developing, its film fixed): the camera's own shooting mode, as a
@@ -1083,7 +1077,6 @@ public class MainActivity extends Activity {
         preparing = true;
         toast("");
         mode = DARKROOM;
-        work(true);
         screen.invalidate();
         if (vf != null) { relaunchWhenClosed = true; vf.close(null); }
         else relaunch();
@@ -1093,7 +1086,7 @@ public class MainActivity extends Activity {
     private void unprepare() {
         if (!preparing) return;
         preparing = false;
-        if (mode == DARKROOM && developing == null) { mode = BACK; work(false); }
+        if (mode == DARKROOM && developing == null) mode = BACK;
         screen.invalidate();
     }
 
@@ -1595,7 +1588,6 @@ public class MainActivity extends Activity {
             cancelShoot();   // the darkroom drops a shoot still waiting for the camera to settle
             mode = DARKROOM;
             toast("");
-            work(true);
         }
         worker.execute(new Runnable() {
             public void run() {
@@ -2196,10 +2188,8 @@ public class MainActivity extends Activity {
         quietLeft = 0;
         developing = null;
         if (devProgress != null) { devProgress.cancel(); devProgress = null; }
-        // nobody pressed anything while it developed (the camera set down): what it ends on stays at the
-        // darkroom's light, and the first press only wakes the screen. Otherwise it lights up, as before.
-        boolean rests = darkroom && light.developEnded(SystemClock.uptimeMillis(), devStartedUp);
-        applyLight();
+        // nobody pressed anything while it developed: the camera was set down
+        boolean rests = darkroom && anyKeyAt < devStartedUp;
         // a finished roll nobody is watching keeps the power-save hold until its last originals are filed
         // (they wait SETTLE_MS for their negatives to reach the card), so the roll completes in this visit
         if (finished && rests && !shootAfterFrame) holdUntilFiled();
@@ -3052,57 +3042,6 @@ public class MainActivity extends Activity {
         return p;
     }
 
-    // ------------------------------------------------------------------------------ the backlight
-
-    private Backlight light;           // what level the screen wants (the rules are there, tested on the Mac)
-    private float lit = Float.NaN;     // the level the window has now
-    private int lightMode = -1;        // the screen the light last saw (onDraw notices a change and asks again)
-    private boolean lightStill;
-    private final Runnable lightCheck = new Runnable() { public void run() { applyLight(); } };
-
-    /** The backlight as Backlight wants it now; asks again when that changes by time alone. UI thread. */
-    private void applyLight() {
-        long now = SystemClock.uptimeMillis();
-        light.still(stillScreen(), now);
-        dim(light.level(now));
-        ui.removeCallbacks(lightCheck);
-        long at = light.next(now);
-        if (at > 0) ui.postAtTime(lightCheck, at);   // one timer, moved on by each press: no polling
-    }
-
-    /** Long work with the screen down (the darkroom) starts or ends. */
-    private void work(boolean on) {
-        light.work(on, SystemClock.uptimeMillis());
-        applyLight();
-    }
-
-    /**
-     * Screens that wait for you, which may rest after a while untouched. Never the viewfinder or the
-     * viewer, the darkroom (its own light), or anything while the camera is Latent's.
-     */
-    private boolean stillScreen() {
-        if (vf != null) return false;
-        return mode == BACK || mode == LOAD || mode == SETTINGS || mode == SHEET;
-    }
-
-    /** The wheel or an arrow: in the darkroom, a press that brightens the screen for a moment. */
-    static boolean arrowKey(int keyCode, int sc) {
-        int k = key(keyCode, sc);
-        return k == K_UP || k == K_DOWN || k == K_LEFT || k == K_RIGHT;
-    }
-
-    /**
-     * The backlight is a large share of the camera's power draw: the darkroom turns it right down, an idle
-     * screen rests lower. level is a fraction of full, or Backlight.FULL for the camera's own brightness.
-     */
-    private void dim(float level) {
-        if (level == lit) return;
-        lit = level;
-        WindowManager.LayoutParams lp = getWindow().getAttributes();
-        lp.screenBrightness = level < 0 ? WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE : level;
-        getWindow().setAttributes(lp);
-    }
-
     /** Appends one line per developed frame to /LATENT/TIMING.TXT. Worker thread. */
     private void logTiming(File src, String look, int[] p, int[] t) {
         String note = FilmCore.helperNote();   // why a thread didn't have its core, if one didn't
@@ -3252,8 +3191,6 @@ public class MainActivity extends Activity {
     // ------------------------------------------------------------------------------ keys
 
     private long anyKeyAt;   // the last press of any button (uptime), the shutter and MENU too
-    private static final int NO_KEY = Integer.MIN_VALUE;
-    private int wokeBy = NO_KEY;   // the button whose press only woke the screen: the rest of that press is ignored
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
@@ -3262,23 +3199,10 @@ public class MainActivity extends Activity {
         if (first) {
             long now = SystemClock.uptimeMillis();
             anyKeyAt = now;
-            if (id == wokeBy) wokeBy = NO_KEY;   // pressed again: a new press
-            int kind = shutterKey(sc, e.getKeyCode()) ? Backlight.SHUTTER
-                    : mode == DARKROOM && vf == null && arrowKey(e.getKeyCode(), sc) ? Backlight.PEEK : Backlight.PRESS;
-            if (light.press(now, kind)) {   // the screen was down: this press only wakes it (MENU acts on its release: that too)
-                wokeBy = id;
-                applyLight();
-                return true;
-            }
-        }
-        if (wokeBy != NO_KEY && id == wokeBy) {
-            if (!down) wokeBy = NO_KEY;
-            return true;
         }
         // route every key here, so no focused view swallows the camera's buttons
         boolean r = down ? onKeyDown(e.getKeyCode(), e) : onKeyUp(e.getKeyCode(), e);
         photosLeft();   // the shutter, say, took it out of Photos: what Photos held goes at once
-        if (first) applyLight();   // a peek, or a press that changed the screen
         return r;
     }
 
@@ -3682,8 +3606,6 @@ public class MainActivity extends Activity {
             drawCount++;
             drawMs += SystemClock.uptimeMillis() - t;
             drawn();
-            boolean still = stillScreen();   // another screen (without a press): the light looks again, after this draw
-            if (mode != lightMode || still != lightStill) { lightMode = mode; lightStill = still; ui.post(lightCheck); }
             if (mode == PHOTO && vf != null) vf.drew(SystemClock.uptimeMillis() - t, gfx.takeExactMs());
         }
     }

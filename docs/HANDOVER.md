@@ -5,8 +5,9 @@ Written 2026-10-17 at **v0.45.0**, brought up to **v0.46.0** on 2026-10-18 (the 
 own session and merged here) and **v0.48.0** (neutral for every Latent shot, and Exit Latent). The camera has
 **v0.48.0**, installed from the Mac and in use. By 2026-12-01 the user confirmed on the camera: neutral (v0.48.0),
 the focus boxes and Flexible Spot (v0.47.0). The screen brightness does NOT work: the A5100 ignores
-`screenBrightness`, so the darkroom and a screen left alone don't dim (the first press still only wakes). v0.48.0
-is also the first public download (GitHub release v0.48.0); installing from Windows hasn't been tried.
+`screenBrightness`, so **v0.48.1** removed it (Backlight and the first press that only woke the screen; every press
+acts). v0.48.1 is built and passes the Mac tests, not yet installed. v0.48.0 is the first public download (GitHub
+release v0.48.0); installing from Windows hasn't been tried.
 `README.md` is the front door (what it is, install, a first roll); `docs/GUIDE.md` is the full user guide and
 `docs/HOW-IT-WORKS.md` explains the build and the develop pipeline. This file is the working context.
 
@@ -52,7 +53,7 @@ on-camera tests.
 | Build the APK | `./build.sh` (JDK 11; runs the API-10 and native-library checks; must end `BUILD OK`) |
 | Screen previews | `tools/preview.sh [-sun]`: every screen to `out/preview/`, and as the panel shows it in `out/preview/camera/` (640 dots, 4 bits a channel, the viewfinder in its parts with the composer's dither); `-sun` adds a daylight veil; with an earlier version's renders in `out/preview-base/`, `compare/` pairs them. Fails on any check: text 13 px or more (sentences 15), contrast 4.5:1 (3:1 from 18 px), no text over text, the palette on the 4-bit grid, the overlay inside its bands, `Ui.windowKey` complete, partial redraws inside their rects, the viewfinder's layers adding up |
 | README pictures | `tools/readme-images.sh`: the nine screens in `docs/images/` (JPEG, from `tools/preview.sh`). Run it after changing a screen the README shows. |
-| Roll model and the app's small rules | `tools/roll-test.sh` (RollTest: rolls on a fake card, every developed frame for Photos; LogicTest: Backlight, the save's settle, Slots, the thumbnail cache, Photos' sheet and caption) |
+| Roll model and the app's small rules | `tools/roll-test.sh` (RollTest: rolls on a fake card, every developed frame for Photos; LogicTest: the save's settle, Slots, the thumbnail cache, Photos' sheet and caption) |
 | Viewfinder logic | `tools/viewfinder-test.sh` (ViewfinderTest: Release, FrameScheduler, Pacer, the store quiet, `/proc` readings, the overlay's bands, when a presented state runs out; v0.47.0: Focus's cells and areas, its verdicts on the card's own scores, TOCHECK.TXT and the camera back's words, Steady) |
 | JNI and the live composer | `tools/test-jni.sh testdata/STREET.JPG` (also PEOPLE, HOUSE, CHART; the camera's build, then one dither threshold against v0.44.1's composer pixel for pixel; v0.47.0: the focus check on a Sony-like JPEG it builds, sharp and with its focused cells blurred, and the motion measure on frames moved by known half pixels) |
 | The composer against v0.44.1's | `tools/frame-test.sh testdata/*.JPG` (`--bench` Mac ratios, `--render DIR` frames as PPMs to judge by eye; UBSan) |
@@ -90,7 +91,7 @@ line it misses.
   `Roll.undeveloped` the rolls that develop by themselves (see the rest of the app, below).
 - `Photos.java`: the contact sheet's rows, keys and pages, 100%'s edges, the caption's words from EXIF.
   `Loupe.java`: Android's region decoder, for 100% away from the centre.
-- `Backlight.java`: the screen's light (the darkroom's, the rest, the peek). `Slots.java`: what the
+- `Slots.java`: what the
   viewer keeps decoded, and the bounded caches.
 - `HardwareDevelop.java`, `SonyMemory.java`, `jni/sony_bridge.c`, `jni/filmcore.c`: the develop into
   the camera roll. The look runs in YCbCr, on three cores, with pipelined blocks.
@@ -540,16 +541,10 @@ Each thread has its own last error (a pthread key: Android 2.3 has no `__thread`
 
 ## The rest of the app (v0.45.0)
 
-- **The light** (`Backlight`, through `MainActivity.applyLight` and `work`; nothing else in
-  MainActivity sets `screenBrightness`, and Relaunch, its own process, sets only the darkroom's): the
-  darkroom at 0.05; the wheel or an arrow there peeks at full for 5 s; a roll that developed with
-  nobody pressing anything stays at 0.05 until a press. Still screens (the
-  camera back, Choose film, the menu, the contact sheet) rest at 0.3 after 30 s. On a resting or
-  rested screen the first press only wakes it, except the shutter, which wakes and acts. Never the
-  viewfinder, the viewer, or anything while the camera is Latent's (`stillScreen` is false while
-  `vf != null`: once the viewfinder has been hidden with nothing shot, no screen rests until Latent
-  is left). Relaunch keeps the darkroom's light and has no peek. The camera's power-save timer is
-  never touched for any of it.
+- **The light:** gone in v0.48.1. The A5100 ignores `screenBrightness`, so the darkroom's 0.05, the idle
+  screens' 0.3 after 30 s and the first press that only woke them did nothing but swallow a press. Every
+  press acts; the window keeps the camera's own brightness. `endDarkroom` still tells an unattended roll
+  (no press since `devStartedUp`, from `anyKeyAt`) to keep the power-save hold until its last originals are filed.
 - **Power:** one power-save hold per develop (no write per frame); an unwatched roll keeps the hold
   until its last originals are filed (at most 60 s); given back before the camera opens, with
   `POWER_SETTLE_MS` (1 s) after it before shooting, and in `onPause`.

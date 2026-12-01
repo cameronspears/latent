@@ -36,10 +36,6 @@ public final class Relaunch extends Activity {
         final Intent in = getIntent();
         final boolean develop = "develop".equals(in.getStringExtra(EXTRA_WHY));
         final boolean exit = "exit".equals(in.getStringExtra(EXTRA_WHY));   // Exit Latent: its screen, as before and after
-        if (develop) {   // the darkroom's light, as before and after
-            light.work(true, SystemClock.uptimeMillis());
-            applyLight();
-        }
         final float aspect = Display.aspect();
         View v = new View(this) {
             private AndroidGfx gfx;
@@ -100,20 +96,6 @@ public final class Relaunch extends Activity {
             ui.postDelayed(new Runnable() { public void run() { android.os.Process.killProcess(android.os.Process.myPid()); } }, 2000);
         }
     };
-
-    /**
-     * The darkroom's light, by MainActivity's rules (Backlight: working, so its darkroom level), set once. Nothing
-     * brightens it here: this screen is up only while the old process may still hold the camera (MainActivity's
-     * darkroom never changes the light then either), and it ends as soon as that process has gone.
-     */
-    private final Backlight light = new Backlight(SystemClock.uptimeMillis());
-
-    private void applyLight() {
-        float level = light.level(SystemClock.uptimeMillis());
-        android.view.WindowManager.LayoutParams lp = getWindow().getAttributes();
-        lp.screenBrightness = level < 0 ? android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE : level;
-        getWindow().setAttributes(lp);
-    }
 
     @Override
     public boolean onKeyDown(int keyCode, android.view.KeyEvent e) { return true; }   // a moment: nothing to press

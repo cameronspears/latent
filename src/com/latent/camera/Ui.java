@@ -1033,8 +1033,7 @@ final class Ui {
     static float trayX(float width) { return width - L - TRAY_W; }
 
     /**
-     * The darkroom, under a safelight, with the screen turned right down: what you need to read in RED, the
-     * rest in RED2 at 18 px and up, so it all reads at 5% backlight.
+     * The darkroom, under a safelight: what you need to read in RED, the rest in RED2 at 18 px and up.
      */
     private static void darkroom(Gfx g, UiState s) {
         float R = right(s);

@@ -129,10 +129,10 @@ as it can:
   colour table made while Sony saves the frame before, or, for a develop's first frame, while Sony
   decodes it (about a second), so the develop starts at once. `setup=` in `TIMING.TXT` shows
   `(ready)` when it did.
-- **The backlight** is the largest share of the camera's power while a screen is up (the panel is a
-  backlit LCD, so Latent's black saves nothing by itself). Latent asks for about 5% in the darkroom
-  and about 30% on a screen left alone, but the A5100 ignores an app's `screenBrightness`, so
-  neither dims and the backlight saves nothing.
+- **The backlight** is the largest share of the camera's power while a screen is up, but the
+  A5100 ignores an app's `screenBrightness`. Until v0.48.0 Latent asked for 5% in the darkroom and
+  30% on an idle screen, with the first press only waking it; v0.48.1 removed that, so every press
+  acts.
 - **Power-saving timer raised** to the camera's longest setting once for each develop, so the camera
   can't sleep halfway through. A develop, and so the raise, only starts while Latent is on screen.
   Your own setting is put back afterwards, even after a crash, as you leave Latent, and before the
