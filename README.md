@@ -145,7 +145,7 @@ Your photos, and the `LATENT` folder with your originals, stay on the memory car
 ## Learn more
 
 - **[Using Latent](docs/GUIDE.md):** every screen and button, how the looks are made, adding your
-  own looks, and what the camera has yet to confirm.
+  own looks, and known limits.
 - **[How Latent works](docs/HOW-IT-WORKS.md):** for developers. Building it yourself, the Mac tests (no camera
   needed), where the code lives, and how the develop and live view work.
 - **[Notes for the next session](docs/HANDOVER.md):** where the work stands, in detail.

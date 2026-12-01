@@ -1,6 +1,6 @@
 # Using Latent
 
-Every screen and button, how the looks are made, and what the camera has yet to confirm. New here? Start with the [README](../README.md).
+Every screen and button, how the looks are made, and known limits. New here? Start with the [README](../README.md).
 
 ## Screens and buttons
 
@@ -72,9 +72,8 @@ the camera falls behind, Latent gives it back its own live view ("Film look paus
 busy"). If a picture ever won't save, the viewfinder says so and nothing else: turn the camera off
 (take the battery out if it won't). Your other photos are safe.
 
-Live view ran at about 11 frames a second in v0.44.1 (up to ~15). v0.45.0 makes each frame with an
-estimated half to three quarters of the work, so expect more, up to the 19 a second the camera
-sends; `LATENT/VIEWFIND.TXT` will say. When the camera is set down and nothing moves (9 seconds
+Live view ran at about 11 frames a second in v0.44.1 (up to ~15), and v0.45.0 made each frame
+lighter; the camera sends at most 19 a second, and `LATENT/VIEWFIND.TXT` logs the rate. When the camera is set down and nothing moves (9 seconds
 untouched, 2 seconds still), the viewfinder only checks the scene about four times a second and
 redraws it once a second. Any key, or anything moving, and it's back to full rate at once.
 
@@ -290,30 +289,20 @@ out/host/fltool process IN.JPG OUT.JPG --lut assets/luts/CUBANNEG.CUB --grain 5 
 `tools/look-sheet.py OUT.png` develops every look on the test photos side by side, with a 100%
 crop of each for the grain.
 
-## Known limits, and what the camera hasn't confirmed yet
+## Known limits
 
-- **Neutral in Latent's viewfinder (v0.48.0):** setting the camera interface's contrast, saturation
-  and sharpness is a kind of camera change Latent hasn't made before (it has changed exposure that
-  way about a hundred times). The first visit after installing shows in `VIEWFIND.TXT` whether it
-  took (`picture: setting to 0: ...` then `picture: neutral`), and the first developed frame's
-  `picture` line in `DEVELOP.TXT` shows what the photo recorded. If the camera puts its own values
-  back at every open, the first shot of each visit waits 3 s after the change.
-- **Focus (v0.47.0):** where the camera's 25 AF areas lie on the picture is worked out from its own
-  photos (a 5 x 5 grid over the whole picture), and Flexible Spot's place and sizes are a reading of
-  numbers the camera hasn't explained; the first roll shows whether the boxes land on what it focused
-  on (`VIEWFIND.TXT` logs the camera's numbers). The focus check's limits come from one lens (the
-  TTArtisan 24mm f/3.8) and 61 photos, and each check should take about a second on the camera
-  (estimated). The steady shutter's measure is good to a tenth of a pixel on the Mac; how still a
-  hand reads at 320 px on the camera is to be seen.
-- **Darkroom speed:** a frame develops into the camera roll in about 6–7 s (v0.44, measured), down
-  from about 19 s in v0.11. v0.45.0 prefetches the look's rows and overlaps Sony's 300 ms settle
-  after each save with finding the new photo: an estimated 0.2–0.5 s less a frame, to be measured.
-- **Live view:** about 11 frames a second in v0.44.1 (measured, up to ~15). v0.45.0's frames take an
-  estimated 70–100 ms of work each against 135–150 ms, so more frames a second, up to the camera's
-  19; to be measured. The camera's own live view is faster because its image chip isn't open to apps.
-- **Battery:** the darkroom's light, the dimmed idle screen and the still viewfinder should all
-  save power, but by how much is unmeasured. `TIMING.TXT` and `VIEWFIND.TXT` now log the battery
-  so the next rolls can tell.
+- **Neutral in Latent's viewfinder (v0.48.0):** confirmed on the A5100. `VIEWFIND.TXT` logs the
+  change (`picture: setting to 0: ...` then `picture: neutral`), and each developed frame's
+  `picture` line in `DEVELOP.TXT` shows what the photo recorded.
+- **Focus (v0.47.0):** confirmed on the A5100. The boxes land on what the camera focused on, for
+  its 25 AF areas and for Flexible Spot. The focus check's limits were tuned on one lens (the
+  TTArtisan 24mm f/3.8) and 61 photos, so another lens may judge a little differently.
+- **Darkroom speed:** a frame develops into the camera roll in about 6–7 s, down from about 19 s in
+  v0.11.
+- **Live view:** about 11 frames a second was measured in v0.44.1, and v0.45.0 made each frame
+  lighter. The camera's own live view is faster, because its image chip isn't open to apps.
+- **Battery:** the darkroom's dim light, the dimmed idle screen and the slower still viewfinder
+  all save power. `TIMING.TXT` and `VIEWFIND.TXT` log the battery.
 - **Portrait photos:** the orientation fix is confirmed on the A5100 (v0.12).
 - **Power cut during a save:** if the battery dies in the second between Sony's save and Latent
   recording it, that frame may develop again next time, leaving one extra photo in the camera roll.

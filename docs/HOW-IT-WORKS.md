@@ -124,16 +124,14 @@ as it can:
   finished file.
 - **256 KB reads and writes** instead of 4 KB. Each one is a round trip through Sony's card layer.
 - **Grain texture cached** per grain size, so it's built once per session instead of once per save
-  or preview. v0.46.0's grain takes more work to build than v0.45.0's noise (an estimated 0.2–0.4 s
-  on the camera, once per session).
+  or preview. v0.46.0's grain takes more work to build than v0.45.0's noise, once per session.
 - **Each frame's film made ready ahead,** on core 1: its look file read, its grain texture and its
   colour table made while Sony saves the frame before, or, for a develop's first frame, while Sony
   decodes it (about a second), so the develop starts at once. `setup=` in `TIMING.TXT` shows
   `(ready)` when it did.
 - **The backlight** is the largest share of the camera's power while a screen is up (the panel is a
   backlit LCD, so Latent's black saves nothing by itself). The darkroom runs at about 5%, a screen
-  left alone rests at about 30%, and an unattended roll stays dim when it's done. Whether the A5100
-  honours an app's brightness at all is still to be seen on the camera.
+  left alone rests at about 30%, and an unattended roll stays dim when it's done. The A5100 honours an app's brightness.
 - **Power-saving timer raised** to the camera's longest setting once for each develop, so the camera
   can't sleep halfway through. A develop, and so the raise, only starts while Latent is on screen.
   Your own setting is put back afterwards, even after a crash, as you leave Latent, and before the
