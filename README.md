@@ -22,7 +22,8 @@ in the camera's own playback beside your other photos. Your original is kept too
 - **Camera:** a Sony A5100. It's the only camera Latent has been tested on. Other Sony cameras
   that take PlayMemories apps, Sony's add-on apps for its cameras (A6000, A5000 and others),
   might work, but nobody has tried.
-- **Computer:** any Mac, just to install it. Windows should work too, but hasn't been tried.
+- **Computer:** a Windows PC or a Mac, just to install it. Windows needs no extra drivers. So
+  far Latent has only been installed from a Mac; the installer itself is used most on Windows.
 - **Status:** early, made by one person for their own camera. Version 0.47 runs on the A5100.
   The download is the newest, 0.48: it passes every test on the Mac and hasn't run
   on the camera yet.
@@ -41,18 +42,42 @@ in the camera's own playback beside your other photos. Your original is kept too
 
 ## Install (about 10 minutes)
 
+The steps are the same on both, except step 3. Windows installs by clicking; a Mac uses two typed
+commands.
+
 **1. Download two files.** Both are free, and both land in your Downloads folder.
-- **Latent:** `Latent.apk` from [Latent's downloads](https://github.com/cameronspears/latent/releases),
-  under **Assets**.
+- **Latent:** on [Latent's downloads](https://github.com/cameronspears/latent/releases), the
+  newest version is at the top. Under its **Assets** (press it if it's folded), download
+  `Latent.apk`.
 - **The installer:** from [Sony-PMCA-RE v0.18](https://github.com/ma1co/Sony-PMCA-RE/releases/tag/v0.18),
-  under **Assets**, the file named exactly `pmca-console-v0.18-osx` (Mac) or
-  `pmca-console-v0.18-win.exe` (Windows).
+  under **Assets**, download the file named exactly:
+  - Windows: `pmca-gui-v0.18-win.exe`
+  - Mac: `pmca-console-v0.18-osx`
 
 **2. Connect the camera.** Charge the battery. On the camera, set **MENU → Setup → USB Connection
 → Mass Storage**. Connect it to your computer with its USB cable and turn it on.
 
-**3. Install Latent.** On a Mac, open **Terminal**, the Mac app for typed commands (press ⌘ Space,
-type "Terminal", press Return). Copy each command below, paste it into Terminal and press Return.
+**3. Install Latent.**
+
+<details open>
+<summary><b>On Windows</b></summary>
+
+1. Open `pmca-gui-v0.18-win.exe` from Downloads. If Windows says "Windows protected your PC",
+   choose **More info**, then **Run anyway**.
+2. Go to the **Install app** tab and choose **Select an apk**.
+3. Press **Open apk...** and pick `Latent.apk` in Downloads.
+4. Press **Install selected app**. Wait for `Task completed successfully` in the window, and don't
+   unplug before then.
+
+If it says it can't use the camera, close it, right-click it and choose **Run as administrator**.
+
+</details>
+
+<details open>
+<summary><b>On a Mac</b></summary>
+
+Open **Terminal**, the Mac app for typed commands (press ⌘ Space, type "Terminal", press Return).
+Copy each command below, paste it into Terminal and press Return.
 
 ```bash
 cd ~/Downloads && chmod +x pmca-console-v0.18-osx
@@ -67,8 +92,7 @@ shows as you type it; that's normal. Wait for `Task completed successfully` and 
 before then. If macOS says the installer "can't be opened", open **System Settings → Privacy &
 Security**, choose **Open Anyway** for it, and run the second command again.
 
-On Windows, open **Command Prompt** in your Downloads folder and run
-`pmca-console-v0.18-win.exe install -f Latent.apk`. Windows hasn't been tried yet.
+</details>
 
 **4. Open it.** Unplug the camera, turn it off and on, then
 **MENU → Application → Application List → Latent**.
@@ -78,9 +102,10 @@ To update later, download the new `Latent.apk` and do steps 2 to 4 again.
 ### If something goes wrong
 
 - **The installer can't find the camera:** check **USB Connection** is **Mass Storage**, the camera
-  is on, and the cable carries data (some charging cables don't). Then try again.
-- **"No such file":** check both files are in Downloads with exactly the names above. A browser
-  sometimes adds a number, like `Latent (1).apk`.
+  is on, and the cable carries data (some charging cables don't). Close anything that opens photos
+  from a camera by itself (Photos, OneDrive, Google Drive, Dropbox), then try again.
+- **Mac, "No such file":** check both files are in Downloads with exactly the names above. A
+  browser sometimes adds a number, like `Latent (1).apk`.
 - **Still stuck:** [open an issue](https://github.com/cameronspears/latent/issues) with the last 20
   lines the installer printed.
 
