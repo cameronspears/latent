@@ -26,6 +26,22 @@ public class RollTest {
             new File(roll.dir.getParentFile(), "ROLL002").mkdir();
             check(Roll.create(spare, "NATURAL", 12, 0).number == 3, "never reuse an unreadable folder");
         }
+        for (boolean recovering : new boolean[] { false, true }) {
+            File spare = new File(card, recovering ? "recover" : "change");
+            Roll r = Roll.create(spare, "NATURAL", 12, 0);
+            File photo = new File(r.dir, "01_00030.JPG"), note = new File(r.dir, "NOTES.TMP");
+            touch(photo, 0);
+            touch(note, 0);
+            r.cleanTemp();
+            List<File> none = java.util.Collections.emptyList();
+            if (recovering) {
+                Roll.create(spare, "NATURAL", 12, 0);
+                Roll.tidy(Roll.list(spare), none);
+            } else r.close(none);
+            List<Roll.Shot> shots = Roll.developedAll(Roll.list(spare), null);
+            check(shots.size() == 1 && shots.get(0).file.equals(photo) && note.isFile() && !Roll.open(r.dir).isOpen(),
+                    "a missing frame list keeps its photo in Photos and leaves other files alone");
+        }
         {   // a card from before the rename: its FILMLAB folder becomes LATENT, contents and all
             File old = new File(card, "FILMLAB/ROLL001");
             old.mkdirs();
@@ -110,6 +126,17 @@ public class RollTest {
             check(vb.shotFilms.size() == 2 && vb.shotsAfter == 1001015, "the films of pictures not yet named round-trip");
             check(!vb.resolveShots(new java.util.ArrayList<File>()) && vb.shotFilms.size() == 2, "nothing on the card yet: kept for later");
             java.util.List<File> newestFirst = java.util.Arrays.asList(p18, p17, p16);
+            Roll partial = Roll.open(v.dir);
+            partial.lookFor(p17, "PORTRA4W");
+            partial.collect(java.util.Collections.singletonList(p16));
+            partial = Roll.open(v.dir);
+            check(partial.shotFilms.size() == 1 && partial.shotsAfter == 1001016 && !partial.resolveShots(java.util.Arrays.asList(p17, p16)),
+                    "a partial scan keeps the next film across restarts and skips known photos");
+            partial.collect(newestFirst);
+            partial = Roll.open(v.dir);
+            check(partial.frames.size() == 3 && "CLASSNEG".equals(partial.stockFor(0)) && "PORTRA4W".equals(partial.stockFor(1))
+                    && "TRIX400".equals(partial.stockFor(2)) && partial.shotFilms.isEmpty(),
+                    "a later scan gives the remaining film to the next unnamed photo");
             check(vb.resolveShots(newestFirst) && "CLASSNEG".equals(vb.looks.get(1001016)) && "TRIX400".equals(vb.looks.get(1001017))
                     && !vb.looks.containsKey(1001018) && vb.shotFilms.isEmpty(), "named in shot order once the card shows them: " + vb.looks);
             for (File f : v.dir.listFiles()) f.delete();

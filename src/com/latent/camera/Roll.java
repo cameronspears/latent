@@ -224,18 +224,24 @@ final class Roll {
     /**
      * Gives the viewfinder's pictures their films, once the card shows them: the photos numbered above
      * shotsAfter, oldest first, take the films in the order they were shot. Returns true if anything
-     * changed. Nothing shown yet (the camera still open): kept for later.
+     * changed. The card can show only part of a burst. Keep the rest for the next scan.
      */
     boolean resolveShots(List<File> photosNewestFirst) {
         if (shotFilms.isEmpty()) return false;
-        List<Integer> nums = new ArrayList<Integer>();
-        for (File f : photosNewestFirst) { int n = number(f); if (n > shotsAfter && !looks.containsKey(n)) nums.add(n); }   // named ones are known already
-        if (nums.isEmpty()) return false;
-        Collections.sort(nums);
-        for (int i = 0; i < nums.size() && i < shotFilms.size(); i++) looks.put(nums.get(i), shotFilms.get(i));
-        shotFilms.clear();
-        shotsAfter = 0;
-        return true;
+        Set<Integer> nums = new java.util.TreeSet<Integer>();
+        for (File f : photosNewestFirst) {
+            int n = number(f);
+            if (n > shotsAfter && (untilNo == 0 || n <= untilNo) && !looks.containsKey(n)) nums.add(n);
+        }
+        int matched = 0;
+        for (int n : nums) {
+            looks.put(n, shotFilms.get(matched++));
+            shotsAfter = n;
+            if (matched == shotFilms.size()) break;
+        }
+        shotFilms.subList(0, matched).clear();
+        if (shotFilms.isEmpty()) shotsAfter = 0;
+        return matched != 0;
     }
 
     /** The highest photo number among these photos (0 if none). */
@@ -266,22 +272,29 @@ final class Roll {
         return out;
     }
 
-    /**
-     * Another roll is being loaded: this one stops collecting photos. Its frames are fixed now, so a
-     * later photo can never land on two rolls. A roll with no exposures at all is simply removed.
-     */
+    // An empty frame list can still have developed photos on the card. Photos can read them
+    // by filename, so keep the roll unless all that remains is its own metadata.
+    private boolean discardEmpty() throws IOException {
+        if (!frames.isEmpty() || !prints.isEmpty() || !shotFilms.isEmpty() || !looks.isEmpty()) return false;
+        File[] files = dir.listFiles();
+        if (files == null) throw new IOException("cannot list " + dir);
+        for (File f : files) {
+            if (!f.isFile() || !(f.getName().equals("ROLL.TXT") || f.getName().equals("ROLL.BAK"))) return false;
+        }
+        for (File f : files) if (!f.delete()) throw new IOException("cannot remove " + f);
+        if (!dir.delete()) throw new IOException("cannot remove " + dir);
+        return true;
+    }
+
+    /** A new roll is being loaded. Close this one so later photos can never land on both. */
     void close(List<File> photosNewestFirst) throws IOException {
         if (endless() && isOpen() && LOADED.equals(state)) collect(photosNewestFirst);
         else if (!LOADED.equals(state) || !frames.isEmpty()) return;
         else for (File f : exposures(photosNewestFirst)) frames.add(f.getPath());
-        if (frames.isEmpty()) {
-            File[] files = dir.listFiles();
-            if (files != null) for (File f : files) f.delete();   // only ROLL.TXT: nothing developed
-            dir.delete();
-            return;
-        }
+        if (discardEmpty()) return;
         until = photosNewestFirst.isEmpty() ? after : photosNewestFirst.get(0).lastModified();
         if (afterNo > 0) untilNo = Math.max(afterNo, highest(photosNewestFirst));
+        if (!replaced()) until = 1;
         save();
     }
 
@@ -346,10 +359,7 @@ final class Roll {
             if (a.untilNo == 0 && a.until == 0) a.until = 1;   // closed, even if both began at the very start
             if (a.endless()) a.collect(photosNewestFirst);
             else for (File f : a.exposures(photosNewestFirst)) a.frames.add(f.getPath());
-            if (a.frames.isEmpty()) {
-                File[] files = a.dir.listFiles();
-                if (files != null) for (File f : files) f.delete();   // only ROLL.TXT: nothing on it
-                a.dir.delete();
+            if (a.discardEmpty()) {
                 rolls.remove(a);
                 done.append(done.length() > 0 ? "; " : "").append(a.label()).append(" (empty, replaced by ").append(next.label()).append(") removed");
             } else {
@@ -565,7 +575,13 @@ final class Roll {
     void cleanTemp() {
         for (File d : new File[] { dir, new File(dir, "NEG") }) {
             File[] files = d.listFiles();
-            if (files != null) for (File f : files) if (f.getName().endsWith(".TMP")) f.delete();
+            if (files == null) continue;
+            for (File f : files) {
+                String name = f.getName();
+                if (!name.endsWith(".TMP") || !f.isFile()) continue;
+                if (d.equals(dir) ? name.equals("SAVING.TMP") || name.matches("[0-9]{2,}_[0-9]{5}\\.TMP")
+                        : name.matches("(DSC[0-9]{5}|_DSC[0-9]{4})\\.TMP")) f.delete();
+            }
         }
     }
 
