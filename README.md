@@ -135,6 +135,8 @@ Your photos, and the `LATENT` folder with your originals, stay on the memory car
 
 ## Where your photos go
 
+- **The list of frames** lives in `ROLL.TXT`. If a save stops between files, Latent can
+  reopen the previous list from `ROLL.BAK`. Keep both files with the roll.
 - **Developed photos** go into the camera roll as new photos, with the original's date and
   exposure. Latent's Photos shows them by roll.
 - **Originals** move to `LATENT/ROLL001/NEG/` (one folder per roll) on the memory card. Copy them

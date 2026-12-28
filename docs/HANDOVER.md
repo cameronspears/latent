@@ -45,6 +45,12 @@ on-camera tests.
   or `./build.sh` makes a new key and the APK won't install. Run the installer by its full path,
   `~/Projects/latent/tools/pmca/pmca-console-v0.18-osx`, from the worktree.
 
+## Roll recovery in v0.48.2
+
+Each save writes the new list to the card before moving the old list to `ROLL.BAK`.
+Latent checks that backup if it can't read `ROLL.TXT`. It skips existing folders
+when choosing a new roll number. Run `tools/roll-test.sh` to try interrupted saves on a simulated card.
+
 ## Build and test
 
 | Task | Command |

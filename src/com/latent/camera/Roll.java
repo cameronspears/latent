@@ -74,8 +74,11 @@ final class Roll {
     static Roll create(File card, String stock, int length, long after, int afterNo) throws IOException {
         int n = 1;
         for (Roll r : list(card)) n = Math.max(n, r.number + 1);
-        Roll r = new Roll(new File(Library.home(card), "ROLL" + pad3(n)), n);
-        if (!r.dir.isDirectory() && !r.dir.mkdirs()) throw new IOException("cannot create " + r.dir);
+        File home = Library.home(card);
+        while (n <= 999 && new File(home, "ROLL" + pad3(n)).exists()) n++;
+        if (n > 999) throw new IOException("no free roll number");
+        Roll r = new Roll(new File(home, "ROLL" + pad3(n)), n);
+        if (!r.dir.mkdirs()) throw new IOException("cannot create " + r.dir);
         r.stock = stock;
         r.length = length;
         r.after = after;
@@ -84,17 +87,26 @@ final class Roll {
         return r;
     }
 
+    private static Properties readList(File file) {
+        Properties p = new Properties();
+        try {
+            FileInputStream in = new FileInputStream(file);
+            try { p.load(in); } finally { in.close(); }
+            return p.containsKey("stock") && p.containsKey("length") ? p : null;
+        } catch (IOException e) {
+            return null;
+        } catch (IllegalArgumentException e) {
+            return null; // broken escape in a damaged properties file
+        }
+    }
+
     static Roll open(File dir) {
         String name = dir.getName();
         if (!name.matches("ROLL[0-9]{3}")) return null;
+        Properties p = readList(new File(dir, "ROLL.TXT"));
+        if (p == null) p = readList(new File(dir, "ROLL.BAK"));
+        if (p == null) return null;
         Roll r = new Roll(dir, Integer.parseInt(name.substring(4)));
-        Properties p = new Properties();
-        try {
-            FileInputStream in = new FileInputStream(new File(dir, "ROLL.TXT"));
-            try { p.load(in); } finally { in.close(); }
-        } catch (IOException e) {
-            return null;
-        }
         r.stock = p.getProperty("stock", "");
         r.length = parseInt(p.getProperty("length"), 24);
         r.after = parseLong(p.getProperty("after"), 0);
@@ -160,8 +172,14 @@ final class Roll {
         }
         File tmp = new File(dir, "SAVING.TMP"), target = new File(dir, "ROLL.TXT");
         FileOutputStream out = new FileOutputStream(tmp);
-        try { p.store(out, "Latent roll"); } finally { out.close(); }
-        if (target.exists() && !target.delete()) throw new IOException("cannot replace " + target);
+        try {
+            p.store(out, "Latent roll");
+            out.getFD().sync();
+        } finally { out.close(); }
+        // Android 2.3 predates AtomicFile. Never let a damaged list replace a good backup.
+        File backup = new File(dir, "ROLL.BAK");
+        if (target.exists() && (!backup.exists() || readList(target) != null)
+                && !target.renameTo(backup)) throw new IOException("cannot back up " + target);
         if (!tmp.renameTo(target)) throw new IOException("cannot write " + target);
     }
 
@@ -267,7 +285,7 @@ final class Roll {
         save();
     }
 
-    boolean exists() { return new File(dir, "ROLL.TXT").exists(); }
+    boolean exists() { return new File(dir, "ROLL.TXT").exists() || new File(dir, "ROLL.BAK").exists(); }
 
     /**
      * An endless roll in the camera takes on the photos shot since it last looked (numbered above its

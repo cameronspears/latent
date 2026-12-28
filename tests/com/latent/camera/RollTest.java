@@ -8,6 +8,24 @@ import java.util.List;
 public class RollTest {
     public static void main(String[] a) throws Exception {
         File card = new File(a[0]);
+        {   // A power cut at each step must leave a readable list and protect the folder.
+            File spare = new File(card, "spare");
+            Roll roll = Roll.create(spare, "NATURAL", 36, 0);
+            for (int i = 0; i < 36; i++) roll.frames.add("frame" + i);
+            roll.save();
+            File list = new File(roll.dir, "ROLL.TXT"), backup = new File(roll.dir, "ROLL.BAK");
+            touch(new File(roll.dir, "SAVING.TMP"), 0);
+            check(Roll.open(roll.dir).frames.equals(roll.frames), "ignore a partial write");
+            check(list.renameTo(backup) && roll.exists() && Roll.list(spare).get(0).frames.equals(roll.frames),
+                    "recover between the two renames");
+            touch(list, 0);
+            check(Roll.open(roll.dir).frames.equals(roll.frames), "ignore a damaged list");
+            roll.stock = "CUBANNEG";
+            roll.save();
+            check(Roll.open(roll.dir).stock.equals("CUBANNEG") && backup.isFile(), "prefer the new list");
+            new File(roll.dir.getParentFile(), "ROLL002").mkdir();
+            check(Roll.create(spare, "NATURAL", 12, 0).number == 3, "never reuse an unreadable folder");
+        }
         {   // a card from before the rename: its FILMLAB folder becomes LATENT, contents and all
             File old = new File(card, "FILMLAB/ROLL001");
             old.mkdirs();
