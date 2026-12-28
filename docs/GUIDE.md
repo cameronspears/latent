@@ -7,12 +7,12 @@ Every screen and button, how the looks are made, and known limits. New here? Sta
 **Choose film.** With the camera empty, Latent opens on your last photo in a film look.
 - Turn the wheel to change film. The row of canisters shows where you are among them.
 - UP / DOWN sets the roll: 12, 24, 36 or ∞.
-- Press the centre button to load the film, or half-press to load it and go straight to shooting.
+- Press the center button to load the film, or half-press to load it and go straight to shooting.
 - MENU goes back to the roll in the camera, or to the menu when there isn't one.
 
 **The camera back.** With a roll loaded, it shows the film and the frame counter ("09 of 24", the
-roll's last three frames in the film's colour).
-- The centre button or a half-press opens Latent's viewfinder.
+roll's last three frames in the film's color).
+- The center button or a half-press opens Latent's viewfinder.
 - DOWN shows your photos.
 - MENU opens the menu.
 - When Latent has just set the camera to neutral (you loaded film, or changed something in the
@@ -26,7 +26,7 @@ Every photo you take is an exposure on the roll. Rolls count by the camera's pho
 (DSC04592, DSC04593, …), because file times can shift by hours between power-ons.
 
 **The viewfinder.** Live view in the roll's film look. Along the top: the film, the frame counter
-("09 / 24", outlined in the film's colour when 3 or fewer are left) and the battery. Along the
+("09 / 24", outlined in the film's color when 3 or fewer are left) and the battery. Along the
 foot: shutter, aperture and ISO, each in a fixed place so nothing jumps when one changes, and the
 exposure scale when it isn't at 0. The picture is 3:2, so the 16:9 panel leaves a black bar each
 side. The left bar shows the focus mode and area, the right one how many photos are left on the
@@ -47,10 +47,10 @@ card (and the AF light, when it's on). The foot of each bar names the key beside
 - **UP** changes the display: Standard, Grid (thirds, and a histogram of the picture as it will
   develop in this film), Clean.
 - **DOWN** opens the exposure scale in the right bar, beside the wheel that moves it: −3 to +3 in
-  thirds, the value in the film's colour when it isn't 0. The picture stays clear. DOWN, centre, a
+  thirds, the value in the film's color when it isn't 0. The picture stays clear. DOWN, center, a
   half-press or MENU closes it, and it closes by itself after 5 seconds untouched. It's the camera's
   own exposure compensation, so shooting mode has it too.
-- **Centre** ("Look") turns the film look off for this visit: the camera's own live view shows,
+- **Center** ("Look") turns the film look off for this visit: the camera's own live view shows,
   marked LOOK OFF. Press it again to bring the look back.
 - **MENU** ("Back") goes back to the camera back. On an ∞ roll once you've shot this visit, or on a
   roll you've just shot to its last frame, it says "Develop": Latent restarts and develops the new
@@ -92,20 +92,22 @@ viewfinder, the print in the corner turns amber with "Missed focus" at once.)
 - The darkroom shows each frame, the time left and the battery.
 - The screen is a red safelight, at the camera's own brightness (the A5100 doesn't let apps dim it).
 - MENU pauses after the frame in hand. A roll of 12, 24 or 36 in the camera then carries on with
-  the centre button on the camera back (or by itself the next time you open Latent). A roll
+  the center button on the camera back (or by itself the next time you open Latent). A roll
   developing by itself (an ∞ roll's new photos, a roll changed part-way, below) waits for the next
   time you open Latent: "Paused. It carries on the next time you open Latent."
 - A half-press pauses it after the frame in hand and goes to shoot.
 - At 5% battery or less (and not on a charger) no new frame starts: "Battery low. This roll is safe;
   charge to carry on." Once it's charged, open Latent again and the roll carries on where it
-  stopped: a roll of 12, 24 or 36 at once (or with the centre button on the camera back, if Latent
+  stopped: a roll of 12, 24 or 36 at once (or with the center button on the camera back, if Latent
   stayed open), a roll developing by itself once the buttons have been left alone for 4 seconds.
-  On an ∞ roll the centre button shoots.
+  On an ∞ roll the center button shoots.
 - When a roll of 12, 24 or 36 is done, Photos opens on it.
 - **An ∞ roll never ends:** each time you come back, the photos shot since develop in the red
   darkroom. It opens by itself once the buttons have been left alone for 4 seconds on the camera
   back, Choose film or the menu, never over Photos (it waits until you leave them). When they're
   done you're back on the camera back, with the newest ones under the counter.
+- If the camera takes time to list your photos, Latent remembers which film you chose for
+  each shot as the photos appear.
 - **A roll changed part-way** (Change film on a roll of 12, 24 or 36) keeps the frames shot so
   far, and they develop the same way: in the red darkroom once the buttons have been left alone
   for 4 seconds, never over Photos. Photos then opens on that roll.
@@ -125,15 +127,15 @@ apps (press it again to go back).
 - The wheel, LEFT and RIGHT move a frame, from one roll into the next. UP and DOWN move a row.
 - The title names the roll. At the top right: when the frame was taken, and which frame of the roll
   it is. "Filing 2 negatives…" means that roll's originals are still moving to its `NEG` folder.
-- Centre shows the frame full screen. A caption says its film, roll and frame, when it was taken
+- Center shows the frame full screen. A caption says its film, roll and frame, when it was taken
   and its exposure (the shutter speed as the camera names it: 1/60, 1/320), for 2 seconds; UP shows
   it again. The wheel, LEFT and RIGHT go to the next and previous frame.
-- Centre again shows it at **100%**: the middle 854 × 480 of the developed photo at its true shape.
+- Center again shows it at **100%**: the middle 854 × 480 of the developed photo at its true shape.
   Each photo row is one of the screen's 480 lines; across, the 16:9 panel's 640 dots are wider than
   they are tall, so four photo columns share three dots. The arrows move half a screen at a time, as
   far as the photo's edges, and a small map at the top right shows where you are; the wheel still
   steps frames. The first move on a photo takes a moment: the camera reads the whole photo through
-  first. Centre goes back to the whole frame.
+  first. Center goes back to the whole frame.
 - MENU goes back: from a frame to the sheet, and from the sheet to wherever you opened it.
 
 <img src="images/photos-viewer.jpg" width="426" alt="A frame full screen, with its film, roll, frame, date and exposure">
@@ -193,7 +195,7 @@ ever overwritten or lost:
   on screen. If you leave sooner, it moves the next time you open Latent.
 - The original is removed with Sony's own delete, the same one playback uses, so the camera's photo
   database stays right.
-- If any step doesn't check out, the original simply stays in the camera roll, and the reason goes
+- If any step doesn't check out, the original stays in the camera roll, and the reason goes
   to `LATENT/DEVELOP.TXT`.
 
 If the camera-roll develop isn't available or fails, that frame and the rest of the visit develop
@@ -218,25 +220,25 @@ Five looks, each one whole: no strength to set, no settings.
 
 | Look | Character | Texture |
 |---|---|---|
-| **Natural 100** | True colour with depth, true whites, a long soft roll into the highlights. For anything. | Very fine grain |
+| **Natural 100** | True color with depth, true whites, a long soft roll into the highlights. For anything. | Very fine grain |
 | **Portra 400** | Soft and warm: golden skin, creamy highlights, olive greens, gentle blues, a matte black. For people. | Fine grain |
 | **Cuban Neg 400** | Fuji's Classic Negative pushed warm: hard tone, deep teal shadows, golden highlights, brick reds, mustard yellows. For sunny days. | Medium grain |
-| **Painterly** | After Alex Kittoe's photographs and collages: a matte, luminous print with colour kept in every shadow, azure skies, amber light, sage greens and lavender twilight. For travel. | A watercolour paper's tooth |
+| **Painterly** | After Alex Kittoe's photographs and collages: a matte, luminous print with color kept in every shadow, azure skies, amber light, sage greens and lavender twilight. For travel. | A watercolour paper's tooth |
 | **Tri-X 400** | Black and white through an orange filter: dark skies, glowing skin, inky blacks, bright paper whites. For people and night. | Coarse, gritty grain |
 
 **How they're made.** Each look is a small model of a film printed on paper (`tools/make_luts.py`),
-not a grade. The camera's picture is turned back into light, passed through the film's colour
-sensitivity, exposed onto a negative whose layers push colours apart, then printed: a curve for each
-dye layer (toe, straight line, shoulder), in dyes that each absorb a little of the others' colours, on
-paper with its own white and black. So contrast and colour move together as they do on film: colours
-are richest in the midtones and quieten into the highlights and shadows, saturated colours deepen
-instead of glowing, and a film's colour cast sits in the midtones while its whites stay clean.
+not a grade. The camera's picture is turned back into light, passed through the film's color
+sensitivity, exposed onto a negative whose layers push colors apart, then printed: a curve for each
+dye layer (toe, straight line, shoulder), in dyes that each absorb a little of the others' colors, on
+paper with its own white and black. So contrast and color move together as they do on film: colors
+are richest in the midtones and quieten into the highlights and shadows, saturated colors deepen
+instead of glowing, and a film's color cast sits in the midtones while its whites stay clean.
 
 **Painterly** comes from a study of Alex Kittoe's work (236 photographs and 77 collages, measured
 against the A5100's own JPEGs): his blacks sit well above black and his whites below paper white,
-his shadows and midtones carry about half again a camera's colour, warm in the shadows, and his skies
+his shadows and midtones carry about half again a camera's color, warm in the shadows, and his skies
 lean from the camera's purple-blue toward azure. Painterly prints that way, then finishes like a
-painter, lifting muted colours more than strong ones so nothing turns neon. Its texture is the tooth
+painter, lifting muted colors more than strong ones so nothing turns neon. Its texture is the tooth
 of cold-press paper, lit from the upper left, with a fibre here and there, as his collages are printed.
 
 **Grain** is made the way film forms it: grains of many sizes, scattered at random, overlap, and how

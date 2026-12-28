@@ -5,7 +5,7 @@
 **You need:** a Sony A5100, a USB cable, and a Mac or a Windows PC for 10 minutes to install it.
 
 Latent is an app that runs inside a Sony A5100 and turns it into a film camera. You load a film,
-shoot a roll, then develop it. Each photo comes out with that film's colour and grain, and lands
+shoot a roll, then develop it. Each photo comes out with that film's color and grain, and lands
 in the camera's own playback beside your other photos. Your original is kept too, so nothing is lost.
 
 | | |
@@ -113,7 +113,7 @@ To update later, download the new `Latent.apk` and do steps 2 to 4 again.
 
 1. **Choose a film.** Latent opens showing your last photo in a film's look. Turn the wheel to
    try each film. Press UP or DOWN to pick the roll's length: 12, 24, 36 or ∞ (never ends).
-2. **Load it.** Press the centre button. The first time, the camera needs about 6 seconds to take
+2. **Load it.** Press the center button. The first time, the camera needs about 6 seconds to take
    Latent's settings; the screen counts down "Shooting in 6 s" and then opens the viewfinder.
 3. **Shoot.** Half-press the shutter to focus (where it focused turns green), then press
    all the way. Shoot as normal.
@@ -123,7 +123,7 @@ To update later, download the new `Latent.apk` and do steps 2 to 4 again.
 5. **See them.** Photos opens on the finished roll. The developed photos are also in the camera's
    own Playback, Wi-Fi transfer and Imaging Edge, like any other photo.
 
-The five films are **Natural 100** (true colour, for anything), **Portra 400** (soft and warm, for
+The five films are **Natural 100** (true color, for anything), **Portra 400** (soft and warm, for
 people), **Cuban Neg 400** (hard and warm, for sunny days), **Painterly** (matte and luminous, for
 travel) and **Tri-X 400** (black and white, for people and night). You can add your own looks too.
 
@@ -137,6 +137,8 @@ Your photos, and the `LATENT` folder with your originals, stay on the memory car
 
 - **The list of frames** lives in `ROLL.TXT`. If a save stops between files, Latent can
   reopen the previous list from `ROLL.BAK`. Keep both files with the roll.
+  If the list looks empty, Latent checks the roll folder for photos before you change film.
+  It keeps other files in the folder too.
 - **Developed photos** go into the camera roll as new photos, with the original's date and
   exposure. Latent's Photos shows them by roll.
 - **Originals** move to `LATENT/ROLL001/NEG/` (one folder per roll) on the memory card. Copy them
@@ -166,8 +168,8 @@ Latent itself is MIT-licensed (`LICENSE`). The parts below keep their own licenc
   `tools/make_fonts.py`.
 - The looks are original values. They're inspired by Osan Bilgi's "Classic Cuban Neg" Fujifilm
   recipe, Fuji X Weekly's "Kodak Portra 400" recipe and, for Painterly, the photographs and collages
-  of Alex Kittoe (alexkittoe.com), studied for their tone and colour; none of his images are used or
-  shipped. Colour moves are made in Björn Ottosson's Oklab colour space. The grain follows the idea of
+  of Alex Kittoe (alexkittoe.com), studied for their tone and color; none of his images are used or
+  shipped. Color moves are made in Björn Ottosson's Oklab color space. The grain follows the idea of
   film grain as overlapping random grains (Newson, Delon and Galerne's Boolean model); no code was
   copied.
 - The camera-app approach (Android 2.3 / API 10, armeabi, v1 signing, scan codes, 8.3 card names)
